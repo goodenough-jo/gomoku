@@ -6,6 +6,14 @@ class Move:
     row : int
     col : int
 
+# __init__ 
+# 判断棋盘落子是否合法（超边界 是否已有）
+# get
+# 尝试放置棋子
+# 判断棋子
+# 获取所有空置格子
+# 打印当前棋局 
+
 class Board:
     def __init__(self,size: int = 15):
         self.size = size
@@ -50,4 +58,10 @@ class Board:
         for r in range(self.size):
             row_chars = "  ".join(f"{STONE_TO_CHAR[self.grid[r][c]]}" for c in range(self.size))
             print(f"{r:2d} {row_chars}")
+
+    def copy(self) -> "Board":
+        new_board = Board(size=self.size)
+        new_board.grid = [row[:] for row in self.grid]
+        return new_board
+    
     
