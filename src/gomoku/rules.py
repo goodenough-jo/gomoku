@@ -1,6 +1,8 @@
 from board import Board , Move
 from constants import DIRECTIONS , EMPTY
 
+#这个检查的算法时间复杂度很低，最多只有20-30次检查，值得学习
+
 #从起点(start_row, start_col)往(dr, dc)方向数连续同色棋子数量（不含起点）。
 def _count_one_side(board : Board , start_row : int , start_col : int , dr : int ,dc : int , player : int) -> int:
     count = 0
@@ -24,5 +26,5 @@ def check_winner(board : Board , last_move : Move) -> int:
         total = 1 + left + right
         if total >=5:
             return player
-        
+                
     return EMPTY
