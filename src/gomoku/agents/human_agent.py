@@ -7,7 +7,7 @@ class HuamAgent(Agent):
     def select_move(self,state:GameState)->Move:
         who = "BLACK(X)" if state.next_player == BLACK else "WHITE(O)"
         while True:
-            raw = input(f"{who} 输入'row col',或 u[n] 悔棋, 或q退出: ").strip().lower()
+            raw = input(f"{who} 输入'row col': ").strip().lower()
 
             if raw in {"q","quit","exit"}:
                 raise SystemExit

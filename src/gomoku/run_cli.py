@@ -17,6 +17,7 @@ def try_handle_command(state:GameState)->Optional[GameState]:
     if raw in {"q","quit","exit"}:
         raise SystemExit
     
+    #处理悔棋
     if raw.startswith("u"):
         parts = raw.split()
         steps = 1
@@ -77,6 +78,7 @@ def main():
 
         agent = agents[state.next_player]
 
+        #下棋
         try:
             move = agent.select_move(state)
             state = state.apply_move(move)
