@@ -1,5 +1,9 @@
-from board import Board , Move
-from constants import DIRECTIONS , EMPTY
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from gomoku.board import Board, Move
+from gomoku.constants import DIRECTIONS, EMPTY
 
 #这个检查的算法时间复杂度很低，最多只有20-30次检查，值得学习
 
@@ -28,3 +32,30 @@ def check_winner(board : Board , last_move : Move) -> int:
             return player
                 
     return EMPTY
+
+
+def get_winning_line(board: Board, last_move: Move) -> list[Move]:
+    """返回获胜的五子连线位置列表，如果没有获胜返回空列表"""
+    player = board.get(last_move.row, last_move.col)
+    if player == EMPTY:
+        return []
+    
+    for dr, dc in DIRECTIONS:
+        # 向左/上方向数
+        left_count = _count_one_side(board, last_move.row, last_move.col, -dr, -dc, player)
+        # 向右/下方向数
+        right_count = _count_one_side(board, last_move.row, last_move.col, dr, dc, player)
+        total = 1 + left_count + right_count
+        
+        if total >= 5:
+            # 找到获胜线，收集所有位置
+            winning_moves = []
+            # 从最远左/上端开始
+            start_r = last_move.row - dr * left_count
+            start_c = last_move.col - dc * left_count
+            # 收集5个或更多位置
+            for i in range(total):
+                winning_moves.append(Move(start_r + dr * i, start_c + dc * i))
+            return winning_moves[:5]  # 只返回前5个（标准五子棋）
+    
+    return []

@@ -3,7 +3,7 @@ from ..state import GameState
 from  ..constants import BLACK,WHITE
 from ..board import Move
 
-class HuamAgent(Agent):
+class HumanAgent(Agent):
     def select_move(self,state:GameState)->Move:
         who = "BLACK(X)" if state.next_player == BLACK else "WHITE(O)"
         while True:

@@ -1,4 +1,4 @@
-from constants import EMPTY,STONE_TO_CHAR
+from gomoku.constants import EMPTY,STONE_TO_CHAR
 from dataclasses import dataclass
 
 @dataclass(frozen=True)
@@ -51,13 +51,30 @@ class Board:
         return moves
     
     # 打印棋盘
-    # 有bug，需要调整格式
-    def display(self) -> None:
-        header = "   "+"  ".join(f"{c:d}" for c in range(self.size))
+    def display(self, winning_moves: list[Move] = None) -> None:
+        """
+        打印棋盘
+        Args:
+            winning_moves: 获胜连线的位置列表，这些位置会用 * 标记
+        """
+        # 将获胜位置转换为集合以便快速查找
+        winning_set = set((m.row, m.col) for m in winning_moves) if winning_moves else set()
+        
+        # 列标题：每个列号占3字符宽度（右对齐）
+        header = "    " + "".join(f"{c:>3}" for c in range(self.size))
         print(header)
+        print("   +" + "---" * self.size)
         for r in range(self.size):
-            row_chars = "  ".join(f"{STONE_TO_CHAR[self.grid[r][c]]}" for c in range(self.size))
-            print(f"{r:2d} {row_chars}")
+            # 每个棋子占3字符宽度，获胜位置用 * 包裹
+            row_chars = ""
+            for c in range(self.size):
+                char = STONE_TO_CHAR[self.grid[r][c]]
+                if (r, c) in winning_set:
+                    # 获胜位置用 * 标记，如 *X* 或 *O*
+                    row_chars += f"*{char}*" if self.grid[r][c] != EMPTY else f"{char:>3}"
+                else:
+                    row_chars += f"{char:>3}"
+            print(f"{r:>3}|{row_chars}")
 
     def copy(self) -> "Board":
         new_board = Board(size=self.size)

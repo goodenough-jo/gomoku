@@ -4,6 +4,8 @@ from ..agents.base import Agent
 from .arena import play_game
 from ..constants import BLACK,WHITE,EMPTY
 from .record import save_game_record_json
+from ..board import Board
+from ..state import GameState
 import json
 
 @dataclass
@@ -19,6 +21,26 @@ class MatchStates:
 def _safe_name(name:str)->str:
     #把名字转化成适合当文件夹/文件名的形式.
     return name.replace(" ","_").replace("/","_")
+
+def _display_final_board(result)->None:
+    """根据走棋历史重建并显示最终棋盘，标出获胜连线"""
+    from gomoku.board import Move
+    from gomoku.rules import get_winning_line
+    
+    # 重建棋盘
+    board = Board(size=result.board_size)
+    for move_data in result.moves:
+        player = move_data["player"]
+        move = Move(move_data["row"], move_data["col"])
+        board.place_stone(move, player)
+    
+    # 如果有获胜者，找出获胜连线
+    winning_moves = None
+    if result.winner != EMPTY and result.last_move:
+        winning_moves = get_winning_line(board, result.last_move)
+    
+    # 显示棋盘（带获胜线标记）
+    board.display(winning_moves=winning_moves)
 
 #save_records是开关,平时快速测试时,不保存文件;正式实验时,再保存文件
 #record_dir时根目录,意思是放在records下面
@@ -53,6 +75,15 @@ def run_match(agent1:Agent,
             agent1_is_black = False
 
         result = play_game(black_agent,white_agent,board_size=board_size,verbose=False)
+
+        #-----显示本局最终棋盘-------
+        print(f"\n========== 第 {i+1}/{num_games} 局结束 ==========")
+        _display_final_board(result)
+        print(f"黑方: {result.black_agent_name}")
+        print(f"白方: {result.white_agent_name}")
+        winner_text = "平局" if result.winner == EMPTY else ("黑胜" if result.winner == BLACK else "白胜")
+        print(f"结果: {winner_text} (共 {result.num_moves} 步)")
+        print("=" * 40)
 
         #-----统计结果-------
         if result.winner == EMPTY:

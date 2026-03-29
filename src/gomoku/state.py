@@ -2,9 +2,9 @@
 # 并且提供 apply_move() 来推进对局。
 # 这样的好处是：AI更好调用
 from dataclasses import dataclass
-from board import Board , Move
-from constants import BLACK , WHITE , EMPTY
-from rules import check_winner
+from gomoku.board import Board , Move
+from gomoku.constants import BLACK , WHITE , EMPTY
+from gomoku.rules import check_winner
 from typing import Optional
 
 def _other_player(player: int) -> int:

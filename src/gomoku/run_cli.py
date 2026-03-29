@@ -1,3 +1,5 @@
+# 人机交互下一盘棋
+
 import sys
 from typing import Optional
 
@@ -5,7 +7,7 @@ sys.path.append("src")
 
 from gomoku.constants import BLACK , WHITE , EMPTY
 from gomoku.state import GameState
-from gomoku.agents.human_agent import HuamAgent
+from gomoku.agents.human_agent import HumanAgent
 from gomoku.agents.random_agent import RandomAgent
 
 #处理命令(悔棋/退出)
@@ -42,7 +44,7 @@ def try_handle_command(state:GameState)->Optional[GameState]:
 def main():
     state = GameState.new_game(size=15)
 
-    black_agent = HuamAgent()
+    black_agent = HumanAgent() 
     white_agent = RandomAgent()
 
     agents ={
